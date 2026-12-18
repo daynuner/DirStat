@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1200</width><height>800</height></rect></property>
+  <property name="windowTitle"><string>QDirStat</string></property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QVBoxLayout" name="centralLayout">
+    <property name="spacing"><number>0</number></property><property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property>
+    <item>
+     <layout class="QHBoxLayout" name="toolbarLayout">
+      <property name="spacing"><number>4</number></property><property name="leftMargin"><number>12</number></property><property name="topMargin"><number>12</number></property><property name="rightMargin"><number>12</number></property><property name="bottomMargin"><number>12</number></property>
+       <item>
+        <widget class="QToolButton" name="aboutQtButton">
+         <property name="minimumSize"><size><width>28</width><height>28</height></size></property>
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="pathLabel">
+         <property name="sizePolicy"><sizepolicy hsizetype="Ignored" vsizetype="Preferred"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="summaryLabel"/>
+       </item>
+       <item>
+        <spacer name="summarySpacer">
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>16</width><height>0</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="usageLabel"/>
+       </item>
+       <item>
+        <widget class="QProgressBar" name="usageBar">
+         <property name="minimumSize"><size><width>80</width><height>4</height></size></property>
+         <property name="maximumSize"><size><width>80</width><height>4</height></size></property>
+         <property name="maximum"><number>1000</number></property>
+         <property name="textVisible"><bool>false</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="driveBox">
+         <property name="minimumSize"><size><width>140</width><height>28</height></size></property>
+         <property name="sizeAdjustPolicy"><enum>QComboBox::AdjustToContents</enum></property>
+         <property name="placeholderText"><string>Drive</string></property>
+         <property name="toolTip"><string>Scan a drive</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QToolButton" name="rescanButton">
+         <property name="minimumSize"><size><width>28</width><height>28</height></size></property>
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QToolButton" name="revealButton">
+         <property name="minimumSize"><size><width>28</width><height>28</height></size></property>
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QToolButton" name="trashButton">
+         <property name="minimumSize"><size><width>28</width><height>28</height></size></property>
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QToolButton" name="themeButton">
+         <property name="minimumSize"><size><width>28</width><height>28</height></size></property>
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QToolButton" name="openButton">
+         <property name="minimumSize"><size><width>28</width><height>28</height></size></property>
+         <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+        </widget>
+       </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QProgressBar" name="activityBar">
+      <property name="visible"><bool>false</bool></property>
+      <property name="maximumSize"><size><width>16777215</width><height>2</height></size></property>
+      <property name="maximum"><number>0</number></property>
+      <property name="textVisible"><bool>false</bool></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QSplitter" name="mainSplitter">
+      <property name="orientation"><enum>Qt::Vertical</enum></property>
+      <property name="handleWidth"><number>1</number></property>
+      <widget class="QSplitter" name="listSplitter">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="handleWidth"><number>1</number></property>
+       <widget class="QTreeView" name="tree">
+        <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>3</horstretch><verstretch>0</verstretch></sizepolicy></property>
+        <property name="contextMenuPolicy"><enum>Qt::CustomContextMenu</enum></property>
+        <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+        <property name="uniformRowHeights"><bool>true</bool></property>
+       </widget>
+       <widget class="QTableView" name="extensionTable">
+        <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>2</horstretch><verstretch>0</verstretch></sizepolicy></property>
+        <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+        <property name="selectionMode"><enum>QAbstractItemView::NoSelection</enum></property>
+        <property name="showGrid"><bool>false</bool></property>
+        <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+       </widget>
+      </widget>
+      <widget class="TreemapView" name="treemap">
+       <property name="contextMenuPolicy"><enum>Qt::CustomContextMenu</enum></property>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <action name="openAction">
+   <property name="iconText"><string>Open</string></property>
+   <property name="text"><string>Open directory</string></property>
+   <property name="toolTip"><string>Open directory  (Ctrl+O)</string></property>
+   <property name="shortcut"><string>Ctrl+O</string></property>
+  </action>
+  <action name="rescanAction">
+   <property name="iconText"><string>↻</string></property>
+   <property name="text"><string>Rescan</string></property>
+   <property name="toolTip"><string>Rescan  (F5)</string></property>
+   <property name="shortcut"><string>F5</string></property>
+  </action>
+  <action name="revealAction">
+   <property name="iconText"><string>↗</string></property>
+   <property name="text"><string>Show in file manager</string></property>
+   <property name="toolTip"><string>Show in file manager  (Return)</string></property>
+   <property name="shortcut"><string>Return</string></property>
+  </action>
+  <action name="copyPathAction">
+   <property name="text"><string>Copy path</string></property>
+   <property name="toolTip"><string>Copy path  (Ctrl+C)</string></property>
+   <property name="shortcut"><string>Ctrl+C</string></property>
+  </action>
+  <action name="trashAction">
+   <property name="iconText"><string>✕</string></property>
+   <property name="text"><string>Move to trash</string></property>
+   <property name="toolTip"><string>Move to trash  (Del)</string></property>
+   <property name="shortcut"><string>Del</string></property>
+  </action>
+  <action name="deleteAction">
+   <property name="text"><string>Delete permanently</string></property>
+   <property name="toolTip"><string>Delete permanently  (Shift+Del)</string></property>
+   <property name="shortcut"><string>Shift+Del</string></property>
+  </action>
+  <action name="themeAction">
+   <property name="iconText"><string>◐</string></property>
+   <property name="text"><string>Switch theme</string></property>
+   <property name="toolTip"><string>Switch theme</string></property>
+  </action>
+  <action name="aboutQtAction">
+   <property name="iconText"><string>ⓘ</string></property>
+   <property name="text"><string>About Qt</string></property>
+   <property name="toolTip"><string>About Qt and license</string></property>
+  </action>
+  <addaction name="openAction"/>
+  <addaction name="rescanAction"/>
+  <addaction name="revealAction"/>
+  <addaction name="copyPathAction"/>
+  <addaction name="trashAction"/>
+  <addaction name="deleteAction"/>
+  <addaction name="themeAction"/>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>TreemapView</class>
+   <extends>QWidget</extends>
+   <header>TreemapView.h</header>
+   <container>0</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
